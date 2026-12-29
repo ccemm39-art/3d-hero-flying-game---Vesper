@@ -1,0 +1,19 @@
+// defence and blood
+require('./play')('medium', async (p, S) => {
+ const ev = async (n, f, a) => console.log(n, JSON.stringify(await p.evaluate(f, a)));
+ await p.evaluate(() => { document.getElementById('play').click(); W.vil.next = 1e9; run(10); window.V3 = W.hero.pos.constructor; });
+ await ev('npcswim', () => { const n = W.npc.near.find(n => n.hp > 0); n.ch.pos.set(-625, 3, 60); n.st = 'air'; n.spin = 0; n.vel.set(-3, 2, 0); W.hero.pos.set(-615, .2, 60); const o = []; for (let i = 0; i < 6; i++) { run(12); o.push([n.st, n.so, ...n.ch.pos.toArray(), n.ch.at('spine3').y].map(v => typeof v === 'number' ? +v.toFixed(2) : String(v))); } run(300); o.push(n.st, n.ch.pos.toArray()); return o; });
+ await ev('takeoff', () => { const h = W.hero; h.pos.set(-650, 0, 0); h.mode = 'walk'; run(40); const m = h.mode; tap('KeyF'); run(20); return [m, h.mode, h.pos.y]; });
+ await ev('spot', () => { const h = W.hero; h.spawn(0, .2, 50, 0); h.mode = 'walk'; run(60); for (const c of W.cars.live) if (c.p.distanceTo(h.pos) < 14) c.p.x += 40; return h.pos.toArray(); });
+ const lay = (k) => p.evaluate(k => { const h = W.hero, n = W.npc.near.filter(n => n.hp > 0 && n.st !== 'off').sort((a, b) => a.ch.pos.distanceTo(h.pos) - b.ch.pos.distanceTo(h.pos))[0]; window.nn = n; W.harm ? 0 : 0; const f = h.fwd(1); n.ch.pos.copy(h.pos).addScaledVector(f, 2.2); n.ch.pos.x += .7; return n.hp; }, k);
+ await lay(); await S('b_light', () => { W.npc.hurt(nn, 8, new V3(0, 0, 1), 'hero'); run(5); return [nn.hp, nn.bl, nn.st]; });
+ await lay(); await S('b_hard', () => { W.npc.hurt(nn, 26, new V3(1, 0, 1), 'hero'); run(6); return [nn.hp, nn.bl, nn.st]; });
+ await S('b_dead', () => { W.npc.hurt(nn, 40, new V3(1, 1, 1), 'hero'); run(170); W.hero.cp = -.45; run(10); return [nn.hp, nn.bl, nn.st, nn.pool]; });
+ await S('b_hero', () => { const h = W.hero; h.hp = 25; h.cy = h.yaw; h.cp = -.1; run(60); h.hp = 25; run(2); return [h.bl]; });
+ await S('b_front', () => { const h = W.hero; h.hp = 15; h.cy = h.yaw + 2.7; run(40); h.hp = 15; W.fx.blood(h.b.at('head'), new V3(.4, 0, .7), 2); run(4); });
+ await S('g_guard', () => { const h = W.hero; h.hp = 100; h.en = 100; key('KeyG'); run(25); return [h.guarding, h.guardT]; });
+ await ev('block', () => { const h = W.hero, d = new V3(0, 0, 1), o = {}; h.act = null; const a = h.hp; o.r = h.hurt(20, d, null); o.lost = a - h.hp; o.en = h.en; key('KeyG', 0); run(20); const c = h.hp; o.open = h.hurt(20, d, null); o.lostOpen = c - h.hp; run(60); h.act = null; key('KeyG'); run(3); o.parry = h.hurt(20, d, null); run(30); for (let i = 0; i < 8; i++) h.hurt(20, d, null); o.broke = [h.guarding, h.act?.kind]; key('KeyG', 0); run(120); h.en = 100; key('KeyG'); run(2); tap('Space'); run(4); o.dodge = [h.act?.kind, h.hurt(20, d, null)]; key('KeyG', 0); run(60); return o; });
+ for (const id of ['gridlock', 'steamfitter', 'pane']) { await p.evaluate(async id => { const h = W.hero; if (W.vil.v) { W.vil.v.dispose(); W.vil.v = null; W.vil.fin = 0; W.ui.finish(null); } h.god = 1; h.hp = 100; h.mode = 'walk'; h.vel.set(0, 0, 0); await W.vil.spawn(id); h.pos.set(0, .2, 50); W.vil.v.pos.set(1, .2, 43); run(56); }, id);
+  await S('v_' + id, () => { const v = W.vil.v, h = W.hero; h.god = 1; if (!v) return; v.pos.set(0, .15, 43); h.pos.set(0, .15, 43 + 3.2 * v.D.scale); v.vel.set(0, 0, 0); h.mode = 'walk'; h.cy = Math.atan2(h.pos.x - v.pos.x, h.pos.z - v.pos.z); h.cp = -.1; v.hp = v.max * .45; v.immune = 0; v.shield = 0; v.g = null; v.arm2 = 0; v.stun = 0; v.g = v.defend(); run(16); return [v.guarding, v.b.upW, v.u.uBlood.value]; });
+  await ev('hits', () => { const v = W.vil.v; if (!v) return; const o = []; v.gp = 60; v.guarding = 1; let a = v.hp; v.hurt(20, new V3(1, 0, 0), {}); o.push(a - v.hp); a = v.hp; v.hurt(20, new V3(1, 0, 0), { heavy: 1 }); o.push(a - v.hp, v.guarding, v.stun); return o; }); }
+});

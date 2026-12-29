@@ -1,0 +1,15 @@
+<!DOCTYPE html><title>v</title><style>body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {Gfx,std,U} from './js/gfx.js'; import {Chars,Cast,Body} from './js/chars.js';
+const P=new URLSearchParams(location.search); const g=new Gfx(document.getElementById('c'),P.get('q')||'high'); window.g=g; window.U=U;
+await g.loadSky('assets/sky.bin'); g.captureEnv(new THREE.Vector3(0,2,0)); const c=new Chars(g); await c.load('assets/'); const cast=new Cast(c); await cast.load('assets/heroes.bin'); window.c=c; window.cast=cast;
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(80,80).rotateX(-Math.PI/2),std({color:0x55504a,roughness:.9})); g.scene.add(fl);
+const ppl=[]; window.ppl=ppl; window.THREE=THREE;
+const hc=[[.012,.009,.007],[.05,.025,.012],[.35,.2,.08],[.3,.3,.3]];
+window.crowd=(clip='idle',n=24,sp=.95)=>{ for(let i=0;i<n;i++){const a=i%24,A=c.arch[a],b=new Body(c,A.Jf); b.pos.set((i%12-5.5)*sp,0,-Math.floor(i/12)*1.6); const h=Object.keys(A.hair)[i%3]; c.setInst(b.row,{a,eye:'brown',top:[.3,.1,.05,i%2],bot:[.05,.07,.12,i%2],shoe:[.1,.1,.1,0],hairCol:hc[i%4],hair:h,skin:0}); b.play(clip,0); ppl.push({a,hair:h,ch:b}); } };
+window.hero=async(n,x,clip,z=0)=>{ await cast.textures(n); const m=cast.map[n].meta,b=new Body(c,m.J); b.pos.set(x,0,z); b.play(clip,0); cast.show(n,[b.row]); if(n==='vesper') c.setInst(b.row,{a:0,eye:'ice',top:[0,0,0,0],bot:[0,0,0,0],shoe:[0,0,0,0],hairCol:[.02,.013,.009],hair:'short04',skin:0}); (window.H=window.H||{})[n]=b; return b; };
+g.onShadow=i=>c.shadowPass(i);
+window.shot=(t,cam,look,fov=40,step=0)=>{ g.camera.position.set(...cam); g.camera.lookAt(...look); g.camera.fov=fov; for(const p of ppl){p.ch.t=t+(step?p.i||0:0);p.ch.speed=0;p.ch.fade=1;p.ch.update(0)} for(const k in window.H||{}){const b=H[k];b.t=t;b.speed=0;b.update(0)} g.camera.updateMatrixWorld(); g.camera.updateProjectionMatrix(); c.cull(ppl,g.camera); for(let i=0;i<6;i++) g.render(.5,new THREE.Vector3(...look)); };
+window.ready=1;
+</script>

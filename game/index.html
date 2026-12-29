@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vesper</title>
+<meta name="claude:search" content="Vesper is a playable 3D superhero game set in an invented New York style city at golden hour. You fly between towers, smash through buildings, walk the streets, talk to 500 different voiced residents and fight five original villains. It runs in the browser with WebGL2 and needs a computer with a graphics card for the higher settings.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="hud" hidden>
+  <div id="gauge" aria-hidden="true">
+    <svg viewBox="0 0 220 128"><g id="rays"></g><path id="hpb" class="b" d="M30 112a80 80 0 0 1 160 0"/><path id="hp" d="M30 112a80 80 0 0 1 160 0"/><path id="enb" class="b" d="M50 112a60 60 0 0 1 120 0"/><path id="en" d="M50 112a60 60 0 0 1 120 0"/><path id="disc" d="M72 112a38 38 0 0 1 76 0z"/><path class="hz" d="M14 116h192"/></svg>
+    <p><span id="alt">Street level</span><span id="spd"></span></p>
+  </div>
+  <div id="ren"><span id="rn">Trusted</span><i><b id="rb"></b></i></div>
+  <canvas id="map" width="300" height="300"></canvas>
+  <div id="vil" hidden><h2 id="vn"></h2><i><b id="vh"></b><u id="vg"></u></i></div>
+  <div id="dot"></div><div id="lock" hidden></div><div id="arrow" hidden><svg viewBox="0 0 24 24"><path d="M12 2l7 18-7-4-7 4z"/></svg><span></span></div>
+  <div id="cue"></div><div id="toast"></div><div id="combo"></div><div id="prompt"></div>
+  <div id="fin" hidden><p id="ft"></p><div><button id="f1"><kbd>E</kbd>Hand over</button><button id="f2"><kbd>R</kbd>End it</button></div></div>
+  <div id="sub" aria-live="polite"></div>
+  <div id="talk" hidden><header><h2 id="tn"></h2><p id="tj"></p></header><p id="tt"></p><ul id="tc"></ul></div>
+  <div id="dbg" hidden></div>
+</div>
+<div id="intro"><h1></h1><p></p></div>
+<div id="touch" hidden><div id="stick"><b></b></div><div id="tb"></div><button id="tp" aria-label="Pause">Pause</button></div>
+<main id="menu">
+  <section id="home">
+    <h1>Vesper</h1>
+    <p class="lead">One hero, one city, the last hour of sun.</p>
+    <nav><button id="play" class="big" disabled>Loading</button><button data-go="ctl">Controls</button><button data-go="set">Settings</button><button data-go="cred">Credits</button></nav>
+    <div id="bar"><b></b></div><p id="ls">Opening the streets</p>
+  </section>
+  <section id="ctl" hidden><h2>Controls</h2><div id="keys"></div><button data-go="home">Back</button></section>
+  <section id="set" hidden><h2>Settings</h2><div id="opts"></div><button data-go="home">Back</button></section>
+  <section id="cred" hidden><h2>Credits</h2>
+    <p>Vesper, the city and all five villains are original.</p>
+    <p>The hero's and villains' voices and the sound effects were made with ElevenLabs. Resident voices use the LibriTTS voice set (CC BY 4.0, Heiga Zen and others) through Piper, with new lines and processing added for this game.</p>
+    <p>Music from OpenGameArt under CC0: Up in the Sky by Memoraphile, After the Storm by Keyframe Audio, A Legend Will Rise, and Final Chance. Some extra screams come from CC0 collections on OpenGameArt.</p>
+    <p>Body shapes and base clothing from MakeHuman (CC0). Motion from the Universal Animation Library by Quaternius (CC0), with new fighting and flying poses. Sky and surface scans from CC0 libraries. Rendering with three.js (MIT). Lettering in Limelight and Barlow Condensed (OFL).</p>
+    <button data-go="home">Back</button></section>
+</main>
+<div id="err" hidden><h2>The game could not start</h2><p></p></div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

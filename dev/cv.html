@@ -1,0 +1,10 @@
+<!DOCTYPE html><title>v</title><style>body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {Gfx,U} from './js/gfx.js'; import {City} from './js/city.js'; import {Cars} from './js/cars.js'; import {FX} from './js/fx.js';
+const P=new URLSearchParams(location.search); const g=new Gfx(document.getElementById('c'),P.get('q')||'medium'); window.g=g; window.U=U; window.THREE=THREE;
+await g.loadSky('assets/sky.bin'); const t0=performance.now(); const c=new City(g); await c.load('assets/'); console.log('> city',performance.now()-t0|0); window.c=c; const fx=window.fx=new FX(g,c); const cars=window.cars=new Cars(g,c,fx); cars.build(); c.update(0,3); g.camera.position.set(-65,9,38);
+window.cap=(x=-67,y=11,z=80)=>{g.camera.position.set(x,y,z);g.camera.lookAt(0,y,z);g.camera.updateMatrixWorld();c.insts.forEach(i=>i.cull(g.camera,1));g.shadows(g.camera.position);g.captureEnv(new THREE.Vector3(x,y,z)); g.scene.environment=g.envSky;}; cap(); cars.env(g.envCity);
+window.shot=(cam,look,fov=62)=>{g.camera.position.set(...cam);g.camera.lookAt(...look);g.camera.fov=fov;g.camera.updateMatrixWorld();g.camera.updateProjectionMatrix();c.update(0,U.uTime.value=3); for(let i=0;i<(window.sim||0);i++){c.lights(3+i*.05);cars.update(.05,g.camera.position,[]);fx.update(.05)} cars.update(0,g.camera.position,[]); fx.update(0);for(let i=0;i<4;i++)g.render(.5,new THREE.Vector3(...cam)); return [g.calls,g.tris,g.allCalls,g.allTris]};
+window.ready=1;
+</script>

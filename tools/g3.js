@@ -1,0 +1,7 @@
+require('./play')(process.argv[2] || 'medium', async (p, S) => {
+ await S('p_title', () => run(30)); await S('p_start', () => { document.getElementById('play').click(); W.vil.next = 1e9; run(30); });
+ await S('p_fly', () => { tap('KeyF'); key('KeyW'); run(40); W.hero.cy = 1.3; W.hero.cp = -.12; run(50); }); await S('p_boost', () => { key('ShiftLeft'); W.hero.cp = -.02; run(18); });
+ await S('p_smash', () => { const b = W.city.towers.filter(b => b.h > 50 && [0,1,2,3,4].includes(b.st) && b.w > 25).sort((a, c) => Math.hypot(a.x - W.hero.pos.x, a.z - W.hero.pos.z) - Math.hypot(c.x - W.hero.pos.x, c.z - W.hero.pos.z))[1]; const h = W.hero; h.pos.set(b.x + b.w / 2 + 40, 31, b.z + 2); h.cy = 1.5708; h.cp = 0; h.vel.set(-60, 0, 0); h.camP.copy(h.pos); let k = 0; while (!h.inside && k++ < 90) run(1, .016); window.B = b; return k; });
+ await S('p_inside', () => { run(7, .016); }); await S('p_exit', () => { let k = 0; while (W.hero.inside && k++ < 90) run(1, .016); run(8, .016); key('KeyW', 0); key('ShiftLeft', 0); return k; }); await S('p_hole', () => { const h = W.hero; run(20); h.vel.set(0, 0, 0); h.pos.set(B.x + B.w / 2 + 22, 33, B.z + 14); h.cy = 1.05; h.cp = -.02; run(50); });
+ await S('p_street', () => { const h = W.hero; h.mode = 'walk'; h.spawn(-60.5 + 4 + 2.6, .3, 112, 0); h.cy = Math.PI; key('KeyW'); key('KeyC'); run(140); key('KeyC', 0); run(4); }); await S('p_run', () => { run(20); key('KeyW', 0); });
+});

@@ -1,0 +1,6 @@
+require('./shoot')('cv.html?q=high', async (p, shot) => { await p.waitForFunction('window.ready', null, { timeout: 280000 });
+ await p.evaluate(() => { window.names = Object.keys(cars.G); names.forEach((n, i) => { const c = cars.G[n].items[0]; c.mode = 'park'; c.p.set(-60.5 - (i % 4) * 4.2, 0, 118 - (i >> 2) * 9); c.q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -.5); c.m.compose(c.p, c.q, new THREE.Vector3(1, 1, 1)); }); });
+ await p.evaluate(() => shot([-69, 2.6, 127], [-66, .8, 116], 50)); await shot('cars');
+ await p.evaluate(() => { sim = 200; shot([-67, 6, 130], [-66, 8, 0], 62); sim = 0; }); await shot('traffic');
+ console.log(await p.evaluate(() => { const P = new THREE.Vector3(-67, 1, 108); fx.explosion(P, 1.2); fx.glass(P, new THREE.Vector3(0, 0, 1)); fx.arc(P.clone().add(new THREE.Vector3(-6, 4, 0)), P.clone().add(new THREE.Vector3(6, 1, 0))); for (let i = 0; i < 9; i++) fx.update(.02); fx.beam(1, new THREE.Vector3(-70, 3, 122), new THREE.Vector3(-62, 9, 90)); return JSON.stringify(shot([-69, 4, 128], [-67, 2, 108], 60)); })); await shot('boom');
+ for (const [k, v] of Object.entries({ air: [[-420, 190, 330], [60, 60, 0]], str: [[-90, 2, -1.5], [-300, 12, 0]], plaza: [[52, 9, 60], [-20, 16, 10]] })) { console.log(k, JSON.stringify(await p.evaluate(v => shot(...v), v))); await shot('c_' + k); } });

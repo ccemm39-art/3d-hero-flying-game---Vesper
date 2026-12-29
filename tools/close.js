@@ -1,0 +1,5 @@
+// Portraits: same frame, tight on the head. usage: node close.js tag
+const tag = process.argv[2] || 'c';
+require('./play')('high', async (p, S) => { await p.evaluate(() => { document.getElementById('play').click(); W.vil.next = 1e9; const h = W.hero; h.mode = 'walk'; h.spawn(-59, .3, 100, 0); for (const n of [...W.npc.active]) W.npc.retire(n); W.npc.active.length = 0; W.npc.fill(new h.pos.constructor(-59, 0, 100), 5, 60); run(10); });
+ const used = [];
+ for (let i = 0; i < 4; i++) { const r = await S(tag + i, i => { W.endTalk(); run(3); const want = [n => n.d.g === 'f' && !n.d.old, n => n.d.old, n => n.d.g === 'm' && !n.d.old, n => /african/.test(JSON.stringify(n.d.a)) || n.d.a][i]; const n = W.npc.all.filter(n => n.st === 'walk' && !n.hidden && want(n) && !window['u' + n.id]).sort((a, b) => a.id - b.id)[0]; if (!n) return 'none'; window['u' + n.id] = 1; const h = W.hero; h.pos.copy(n.ch.pos).add({ x: .9, y: 0, z: 1.1 }); h.camP.copy(h.pos); W.startTalk(n); document.querySelectorAll('body > *:not(canvas)').forEach(e => e.style.opacity = 0); run(80); W.cam && 0; return n.d.name; }, i); } });
